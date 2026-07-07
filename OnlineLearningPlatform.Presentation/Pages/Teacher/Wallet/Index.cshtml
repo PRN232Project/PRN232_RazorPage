@@ -1,0 +1,118 @@
+﻿@page
+@model OnlineLearningPlatform.Presentation.Pages.Teacher.Wallet.IndexModel
+@{
+    Layout = "~/Pages/Teacher/_TeacherLayout.cshtml";
+    ViewData["Title"] = "My Wallet";
+}
+
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-sans">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+            <p class="text-xs font-semibold text-primary-600 uppercase tracking-widest mb-1">Financial Center</p>
+            <h1 class="font-display text-3xl font-extrabold text-slate-900">Revenue Overview</h1>
+            <p class="text-slate-500 text-sm mt-1">Track your course sales and monthly settlements.</p>
+        </div>
+        <div class="px-5 py-3 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center gap-3">
+            <i class="fas fa-info-circle text-indigo-500 text-lg"></i>
+            <p class="text-sm font-bold text-indigo-800">Payouts are processed automatically on the 5th of every month.</p>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 mb-6 font-semibold shadow-sm">
+            <i class="fas fa-exclamation-circle text-red-500 shrink-0 text-lg"></i> @Model.ErrorMessage
+        </div>
+    }
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-gradient-to-br from-emerald-600 to-teal-800 rounded-3xl p-8 shadow-xl relative overflow-hidden transform transition-all hover:-translate-y-1">
+            <div class="absolute -right-4 -bottom-4 opacity-10"><i class="fas fa-vault text-9xl text-white"></i></div>
+            <div class="flex items-center justify-between mb-2 relative z-10">
+                <p class="text-emerald-50 text-sm font-semibold">Unpaid Earnings</p>
+                <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm"><i class="fas fa-money-bill text-white text-xs"></i></span>
+            </div>
+            <h2 class="text-4xl sm:text-5xl font-black text-white relative z-10 tracking-tight mb-1">
+                @Model.MyWallet.Balance.ToString("N0") <span class="text-2xl opacity-80">₫</span>
+            </h2>
+            <p class="text-emerald-100 text-xs font-bold relative z-10 uppercase tracking-wider mt-4">
+                To be paid next cycle
+            </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden transform transition-all hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-2">
+                <p class="text-slate-500 text-sm font-semibold">Next Settlement</p>
+                <span class="w-8 h-8 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center"><i class="fas fa-calendar-alt text-xs"></i></span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight mb-1">
+                5th
+            </h2>
+            <p class="text-amber-600 text-xs font-bold uppercase tracking-wider mt-4 flex items-center gap-1.5">
+                <i class="fas fa-sync fa-spin"></i> Processed automatically
+            </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden transform transition-all hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-2">
+                <p class="text-slate-500 text-sm font-semibold">Lifetime Earnings</p>
+                <span class="w-8 h-8 bg-indigo-50 text-indigo-500 rounded-full flex items-center justify-center"><i class="fas fa-chart-line text-xs"></i></span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight mb-1">
+                @Model.MyWallet.TotalEarnings.ToString("N0") <span class="text-xl text-slate-400">₫</span>
+            </h2>
+            <p class="text-indigo-600 text-xs font-bold uppercase tracking-wider mt-4">
+                Total Net Income (70%)
+            </p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <h3 class="font-extrabold text-slate-900 text-lg tracking-tight">Transaction History</h3>
+            <button class="text-sm font-bold text-primary-600 hover:text-primary-800 transition-colors">Download Statement</button>
+        </div>
+
+        @if (Model.MyWallet.Transactions != null && Model.MyWallet.Transactions.Any())
+        {
+            <div class="divide-y divide-slate-100">
+                @foreach (var tx in Model.MyWallet.Transactions)
+                {
+                    var isIncome = tx.TransactionType == 0;
+                    var iconBg = isIncome ? "bg-emerald-50 text-emerald-600" : "bg-rose-50 text-rose-600";
+                    var iconClass = isIncome ? "fa-arrow-down" : "fa-arrow-up";
+                    var amountColor = isIncome ? "text-emerald-600" : "text-rose-600";
+                    var sign = isIncome ? "+" : "-";
+
+                    <div class="px-6 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl @iconBg flex items-center justify-center shrink-0">
+                                <i class="fas @iconClass"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-900">@tx.Description</p>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    <i class="far fa-clock mr-1"></i> @tx.CreatedAt.ToString("MMM dd, yyyy • hh:mm tt")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-base font-black @amountColor">@sign @Math.Abs(tx.Amount).ToString("N0") ₫</p>
+                            <p class="text-xs text-slate-400 font-mono mt-0.5">Balance: @tx.BalanceAfterTransaction.ToString("N0") ₫</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="py-16 text-center">
+                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-receipt text-slate-300 text-2xl"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-700 mb-1">No transactions yet</h3>
+                <p class="text-sm text-slate-500 max-w-sm mx-auto">When students purchase your courses, the revenue will appear here.</p>
+            </div>
+        }
+    </div>
+</div>
