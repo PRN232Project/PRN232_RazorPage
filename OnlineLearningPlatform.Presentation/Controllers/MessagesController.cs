@@ -6,7 +6,7 @@ namespace OnlineLearningPlatform.Presentation.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(AuthenticationSchemes = Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme)]
     public class MessagesController : ControllerBase
     {
         private readonly IMessageService _messageService;

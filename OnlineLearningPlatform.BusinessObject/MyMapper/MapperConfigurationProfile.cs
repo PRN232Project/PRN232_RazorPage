@@ -18,6 +18,7 @@ namespace OnlineLearningPlatform.BusinessObject.MyMapper
         public MapperConfigurationProfile()
         {
             //User
+            CreateMap<User, OnlineLearningPlatform.BusinessObject.Responses.User.ProfileResponse>();
 
             //Enrollment
             CreateMap<CreateNewEnrollementRequest, Enrollment>();
