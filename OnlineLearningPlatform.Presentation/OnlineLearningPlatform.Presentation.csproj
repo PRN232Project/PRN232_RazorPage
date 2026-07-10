@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="appsettings.Development.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\OnlineLearningPlatform.BusinessObject\OnlineLearningPlatform.BusinessObject.csproj" />
   </ItemGroup>
 	
@@ -22,6 +26,7 @@
 </ItemGroup>
 	
 <ItemGroup>
+  <None Include="appsettings.Development.json" />
   <None Include="Pages\Account\Logout.cshtml" />
 </ItemGroup>
 
